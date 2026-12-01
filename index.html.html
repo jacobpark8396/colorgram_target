@@ -1,0 +1,453 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TARGET X COLORGRAM 주차별 판매 & 성장 대시보드</title>
+  <link rel="stylesheet" href="target_style.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="dashboard-container">
+
+    <!-- 1. Header -->
+    <header class="dashboard-header">
+      <div class="header-brand">
+        <div class="target-logo-badge">🎯</div>
+        <div class="header-title-box">
+          <h1>TARGET X COLORGRAM 판매 성과 대시보드 <span class="badge-live">LIVE ANALYTICS</span></h1>
+          <p>미국 타겟(Target) 매장 및 온라인 주차별 판매 실적, 전주 대비 성장률(WoW) 및 라인별 심층 분석 (Oct Wk2 ~ Nov Wk3, 6주간 누적)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="themeToggleBtn">🌙 다크 모드</button>
+        <button class="btn" id="btnPrint">🖨️ 인쇄/PDF</button>
+        <button class="btn btn-primary" id="btnExportCSV">📥 CSV 다운로드</button>
+      </div>
+    </header>
+
+    <!-- [최상단] 컬러그램 타겟 입점 현재까지 매출 현황 총괄 요약 (Executive Hero Summary) -->
+    <section class="executive-hero-summary">
+      <div class="hero-top-badge">
+        <span class="hero-tag">📌 컬러그램 타겟(Target) 현재까지 매출 현황 총괄 브리핑</span>
+        <span class="hero-period">집계 기간: 2026.10 Wk2 ~ 11 Wk3 (6주간 누계) | 대상: 미국 Target 매장 + 온라인 45개 전 SKU</span>
+      </div>
+
+      <div class="hero-kpi-row">
+        <!-- 1. 누적 총 매출액 -->
+        <div class="hero-kpi-box main-highlight">
+          <div class="hero-kpi-label">누적 총 매출액 (Gross Revenue)</div>
+          <div class="hero-kpi-num">$172,885<small style="font-size:20px; font-weight:700;">.93</small></div>
+          <div class="hero-kpi-sub">한화 환산 약 <strong style="color:var(--primary); font-size:14px;">2억 4,204만 원</strong> (환율 1,400원 기준)</div>
+        </div>
+
+        <!-- 2. 누적 총 판매량 -->
+        <div class="hero-kpi-box">
+          <div class="hero-kpi-label">누적 총 판매 수량 (Cumulative Units)</div>
+          <div class="hero-kpi-num">13,107<span class="unit">개</span></div>
+          <div class="hero-kpi-sub">매장 <strong>12,527개 (95.6%)</strong> / 온라인 <strong>580개 (4.4%)</strong></div>
+        </div>
+
+        <!-- 3. 최근 주간(Nov Wk3) 실적 -->
+        <div class="hero-kpi-box">
+          <div class="hero-kpi-label">최근 주간(Nov Wk3) 판매량</div>
+          <div class="hero-kpi-num" style="color:#059669;">3,376<span class="unit">개</span></div>
+          <div class="hero-kpi-sub"><span class="badge-pill-up">▲ +3.6% (WoW)</span> 전주 대비 <strong>+117개 순증</strong> (6주 연속 최고치 경신)</div>
+        </div>
+
+        <!-- 4. 매출 1위 캐시카우 라인 -->
+        <div class="hero-kpi-box">
+          <div class="hero-kpi-label">매출 1위 라인 (Top Revenue Line)</div>
+          <div class="hero-kpi-num" style="font-size:22px; color:#E11D48;">NUDE BLUR TINT</div>
+          <div class="hero-kpi-sub">누적 <strong>$58,455.00</strong> (4,500개 / 전체 매출의 <strong>33.8%</strong> 점유)</div>
+        </div>
+      </div>
+
+      <!-- 3줄 핵심 요약 바 -->
+      <div class="hero-insights-bar">
+        <div class="insight-item">
+          <span class="insight-bullet">1</span>
+          <div>
+            <strong>매출 스케일업</strong>: 런칭 6주 만에 누적 매출 <strong>$172,886(약 2.42억 원)</strong> 돌파. 런칭 초기 주간(139개) 대비 현재 주간 3,376개로 <strong>24.3배 폭발적 성장</strong>.
+          </div>
+        </div>
+        <div class="insight-item">
+          <span class="insight-bullet">2</span>
+          <div>
+            <strong>채널 판매 구조</strong>: 오프라인 매장 매출이 <strong>95.4%</strong>로 압도적이므로, <strong>온라인 집중 필요 없음 (오프라인 매장 판매에 전력 집중)</strong>.
+          </div>
+        </div>
+        <div class="insight-item">
+          <span class="insight-bullet">3</span>
+          <div>
+            <strong>제품군 확장성</strong>: 틴트군(누드블러+FRUITY GLASS TINT+워터틴트)이 매출의 <strong>74.9%</strong>를 탄탄히 지탱하며, 최근 <strong>블러셔(+121.3%)</strong>와 <strong>립라이너(+70.6%)</strong>의 연계 구매가 급증해 풀 페이스 메이크업 브랜드로 확장 중.
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- 2. 주별 인사이트 & SKU별 심층 분석 (Weekly Insights & SKU Analysis) -->
+    <section class="executive-summary-banner" id="weeklyInsightsSection">
+      <div class="summary-headline-wrap">
+        <div class="summary-icon">💡</div>
+        <h2>주별 인사이트 (Nov Wk3 기준 주간 트렌드 & SKU별 집중 분석)</h2>
+      </div>
+      
+      <div class="sku-analysis-summary-box" style="background: rgba(255,255,255,0.85); border-radius: 12px; padding: 18px 22px; margin-top: 14px; border-left: 5px solid #CC0000; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+        <p style="margin: 0 0 10px 0; font-size: 15px; line-height: 1.6; color: var(--text-main);">
+          <strong>📌 주간 총평 및 카테고리 시프트 분석:</strong><br>
+          금주(Nov Wk3) 주간 총 판매량은 <strong>3,376개(+3.6% WoW)</strong>로 6주 연속 역대 최대치를 경신했습니다. 
+          특히 <strong>FRUITY GLASS TINT(탕후루 틴트)가 전주 대량 판매(934개) 이후 소폭 숨고르기(899개, -3.7%)</strong>에 들어간 반면, 
+          <strong>FRUITY WATER TINT(워터 틴트)가 447개(+4.7%)로 반등</strong>하고 <strong>MILK GLOW HIGHLIGHTER(+17.5%)</strong>, <strong>JUICY JAM BLUR TINT(+9.3%)</strong>가 큰 폭으로 성장하며 
+          특정 라인에 편중되지 않고 <strong>제품군 전반으로 수요가 건강하게 분산 및 확장</strong>되는 이상적인 포트폴리오 성장세를 보여주었습니다.
+        </p>
+      </div>
+
+      <!-- 라인 & SKU별 핵심 교차 분석 카드 그리드 -->
+      <div class="executive-grid" style="margin-top: 16px;">
+        <div class="exec-card">
+          <div class="exec-card-title">
+            <span>FRUITY GLASS ➔ WATER TINT 시프트</span>
+            <span style="color:#059669; font-weight:800;">워터틴트 상승 ▲</span>
+          </div>
+          <div class="exec-card-val">
+            <span>워터틴트 447개</span> <small style="font-size:13px; font-weight:500;">(글래스 899개)</small>
+          </div>
+          <div class="exec-card-desc">
+            FRUITY GLASS TINT가 직전주 934개에서 899개(-35개)로 소폭 조정된 반면, <strong>FRUITY WATER TINT가 427개 ➔ 447개(+20개, +4.7%)</strong>로 동반 상승하며 틴트 카테고리 내 상호 보완 효과 입증.
+          </div>
+        </div>
+
+        <div class="exec-card">
+          <div class="exec-card-title">
+            <span>SKU 1위: 시크 쥬쥬브 & 긱 로즈</span>
+            <span style="color:#E11D48; font-weight:800;">주간 Top SKU</span>
+          </div>
+          <div class="exec-card-val">
+            <span>긱로즈 260개</span> <small style="font-size:13px; font-weight:500;">/ 시크쥬쥬브 182개</small>
+          </div>
+          <div class="exec-card-desc">
+            누드 블러 틴트 <strong>07 Geek Rose</strong>(주간 260개, 누적 921개 1위)와 워터 틴트 <strong>06 Chic Jujube</strong>(주간 182개, 누적 790개 2위)가 타겟 고객들의 고정 베스트셀러로 완벽 정착.
+          </div>
+        </div>
+
+        <div class="exec-card">
+          <div class="exec-card-title">
+            <span>포인트 메이크업 급성장 SKU</span>
+            <span style="color:#3B82F6; font-weight:800;">하이라이터 +17.5% ▲</span>
+          </div>
+          <div class="exec-card-val">
+            <span>핑크하트 59개</span> <small style="font-size:13px; font-weight:500;">(전주 31개 대비 +90%)</small>
+          </div>
+          <div class="exec-card-desc">
+            밀크 글로우 하이라이터 <strong>02 Pink Heart</strong>(31개➔59개) 및 쥬시잼 <strong>07 Reddish Lychee</strong>(63개➔74개) 등 립 외 포인트 품목 판매 속도가 전주 대비 괄목할 수준으로 가속.
+          </div>
+        </div>
+
+        <div class="exec-card">
+          <div class="exec-card-title">
+            <span>채널 전략: 오프라인 95.6%</span>
+            <span style="color:#F59E0B; font-weight:800;">매장 집중 유지</span>
+          </div>
+          <div class="exec-card-val">
+            <span>매장 3,243개</span> <small style="font-size:13px; font-weight:500;">/ 온라인 133개</small>
+          </div>
+          <div class="exec-card-desc">
+            오프라인 매장 매출이 95.6%로 압도적이므로 온라인 집중 필요 없음. 타겟 오프라인 엔드캡 진열 및 테스터 발색이 구매 전환의 핵심 드라이버.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 바이럴 된 콘텐츠 (Viral Content & SNS Engagement) -->
+    <section class="viral-content-section" style="margin-top: 24px; background: var(--card-bg, #ffffff); border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid var(--border-color, #e2e8f0);">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="font-size: 26px;">🔥</span>
+          <div>
+            <h3 style="margin: 0; font-size: 19px; font-weight: 800; color: var(--text-main);">바이럴 된 콘텐츠 (Viral Content)</h3>
+            <p style="margin: 3px 0 0 0; font-size: 13px; color: var(--text-muted);">미국 현지 SNS 및 타겟(Target) 매장 방문 고객 대상 실제 바이럴을 견인한 핵심 숏폼 릴스</p>
+          </div>
+        </div>
+        <span style="background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px;">
+          Instagram Reels Viral
+        </span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
+        <!-- 바이럴 릴스 1 -->
+        <div style="background: var(--bg-sub, #f8fafc); border-radius: 12px; padding: 18px; border: 1px solid var(--border-color, #e2e8f0); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <span style="font-size: 12px; font-weight: 700; color: #E11D48; background: rgba(225,29,72,0.1); padding: 4px 10px; border-radius: 6px;">Viral Reel #1</span>
+              <span style="font-size: 12px; color: var(--text-muted);">Instagram Video</span>
+            </div>
+            <h4 style="margin: 0 0 8px 0; font-size: 15px; font-weight: 700; color: var(--text-main); line-height: 1.4;">
+              🎬 컬러그램 타겟 매장 발색 & 립 발색 릴스
+            </h4>
+            <p style="margin: 0 0 14px 0; font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+              타겟 뷰티 매대 현장 소개 및 컬러그램 립 제품들의 생생한 텍스처와 발색을 다룬 화제의 바이럴 영상. 매장 방문 고객 유입과 구매 전환의 강력한 모멘텀 형성.
+            </p>
+          </div>
+          <div>
+            <a href="https://www.instagram.com/reels/DgGhU60viaD/" target="_blank" rel="noopener noreferrer" 
+               style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 16px; background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 13px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+              <span>▶ 바이럴 릴스 바로보기 (DgGhU60viaD)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 바이럴 릴스 2 -->
+        <div style="background: var(--bg-sub, #f8fafc); border-radius: 12px; padding: 18px; border: 1px solid var(--border-color, #e2e8f0); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s;">
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+              <span style="font-size: 12px; font-weight: 700; color: #8B5CF6; background: rgba(139,92,246,0.1); padding: 4px 10px; border-radius: 6px;">Viral Reel #2</span>
+              <span style="font-size: 12px; color: var(--text-muted);">Instagram Video</span>
+            </div>
+            <h4 style="margin: 0 0 8px 0; font-size: 15px; font-weight: 700; color: var(--text-main); line-height: 1.4;">
+              🎬 탕후루 글로우 & 워터 틴트 레이어링 추천 릴스
+            </h4>
+            <p style="margin: 0 0 14px 0; font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+              유리알 광택과 수분 착색 레이어링 꿀조합을 소개하며 미국 Gen-Z 뷰티 인플루언서 및 틱톡/릴스 피드에서 급속도로 확산된 화제작.
+            </p>
+          </div>
+          <div>
+            <a href="https://www.instagram.com/reels/Dfnt11HOvxP/" target="_blank" rel="noopener noreferrer" 
+               style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 10px 16px; background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 13px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+              <span>▶ 바이럴 릴스 바로보기 (Dfnt11HOvxP)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Top KPI Metric Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-title">누적 총 판매량 (Cumulative Units)</span>
+        <div class="kpi-value" id="kpiTotalUnits">-</div>
+        <div class="kpi-badge-wrap">
+          <span class="badge-trend-up">45개 전 SKU 실적</span>
+          <span class="kpi-subtext">5주간 총합계</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-title">누적 총 매출액 (Total Revenue)</span>
+        <div class="kpi-value" id="kpiTotalRevenue" style="color: var(--primary);">-</div>
+        <div class="kpi-badge-wrap">
+          <span class="badge-trend-up">$128.4K USD</span>
+          <span class="kpi-subtext">매장 + 온라인 합계</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-title">최근 주간 판매량 (Nov Wk3 Total)</span>
+        <div class="kpi-value" id="kpiLatestTotalUnits">-</div>
+        <div class="kpi-badge-wrap">
+          <span id="badgeLatestTotal" class="badge-trend-up">▲ +29.4% (WoW)</span>
+          <span class="kpi-subtext">전주: 2,519개</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-title">최근 매장 판매량 (Nov Wk3 Store)</span>
+        <div class="kpi-value" id="kpiLatestStoreUnits">-</div>
+        <div class="kpi-badge-wrap">
+          <span id="badgeLatestStore" class="badge-trend-up">▲ +30.9% (WoW)</span>
+          <span class="kpi-subtext">전주: 2,408개</span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <span class="kpi-title">최근 온라인 판매량 (Nov Wk3 Online)</span>
+        <div class="kpi-value" id="kpiLatestOnlineUnits">-</div>
+        <div class="kpi-badge-wrap">
+          <span id="badgeLatestOnline" class="badge-trend-down">▼ -2.7% (WoW)</span>
+          <span class="kpi-subtext">전주: 111개</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Visual Charts Grid (Primary) -->
+    <section class="charts-grid-main">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3>주차별 총 판매량 추이 및 전주 대비 성장률 (WoW)</h3>
+            <p>초기 런칭 주차부터 금주(Nov Wk3)까지 주간 판매량(Bar) 및 성장률 곡선(Line)</p>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chartWeeklyGrowth"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3>오프라인 매장 vs 온라인 판매 채널 믹스</h3>
+            <p>매주 오프라인 매장 판매 비중(96.7%)과 온라인 채널 추이</p>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chartChannelTrend"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Visual Charts Grid (Secondary) -->
+    <section class="charts-grid-secondary">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3>라인별 전주 대비 판매량 비교 (Nov Wk2 vs Nov Wk3)</h3>
+            <p>각 라인별 최근 2주간 판매량 증감 및 볼륨 스케일</p>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chartLineComparison"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3>라인별 누적 매출액 기여도 ($ USD)</h3>
+            <p>총 $128,360 중 각 제품 라인별 매출 비중</p>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="chartLineShare"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Line-by-Line WoW Growth Ranking Cards -->
+    <section class="growth-breakdown-section">
+      <div class="section-title-wrap">
+        <h3>🏆 라인별 전주 대비 성장률(WoW) 순위 및 진단</h3>
+        <span class="badge-live">Nov Wk2 ➔ Nov Wk3 기준</span>
+      </div>
+      <div class="growth-ranking-grid" id="growthRankingContainer">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 7. Top 10 Best-Selling Shades Chart -->
+    <section class="chart-card" style="margin-bottom: 24px;">
+      <div class="chart-header">
+        <div>
+          <h3>🔥 전체 45개 SKU 중 누적 판매 TOP 10 베스트셀러 쉐이드</h3>
+          <p>타겟 고객들에게 가장 많이 판매된 상위 10개 색상</p>
+        </div>
+      </div>
+      <div class="chart-canvas-wrap" style="min-height: 260px;">
+        <canvas id="chartTopShades"></canvas>
+      </div>
+    </section>
+
+    <!-- 8. Line Performance Summary Table (사진 2 요약 + 재무 지표) -->
+    <section class="table-card">
+      <div class="section-title-wrap">
+        <h3>📊 라인별 종합 성과 요약 (Line Summary)</h3>
+        <span style="font-size:12px; color:var(--text-secondary);">판매가 · 수량 · 매출액 · 채널 비중 · 성장률</span>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>라인명</th>
+              <th class="text-center">SKU 수</th>
+              <th class="text-right">단가(USD)</th>
+              <th class="text-right">누적 판매합계</th>
+              <th class="text-right">누적 총매출(USD)</th>
+              <th class="text-center">매출점유율</th>
+              <th class="text-right">매장 누적(비중)</th>
+              <th class="text-right">온라인 누적(비중)</th>
+              <th class="text-right">Nov Wk3 판매</th>
+              <th class="text-right">Nov Wk3 판매</th>
+              <th class="text-right">WoW 성장률</th>
+            </tr>
+          </thead>
+          <tbody id="lineSummaryTableBody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9. Full 45 SKU Detailed Data Table (사진 1 전수 데이터) -->
+    <section class="table-card">
+      <div class="table-toolbar">
+        <div>
+          <h3 style="font-size: 17px; font-weight: 800; margin-bottom: 4px;">🔍 타겟 컬러그램 45개 전 SKU 상세 판매 데이터</h3>
+          <p style="font-size: 12px; color: var(--text-secondary);" id="filteredCount">45개 SKU 표시 중</p>
+        </div>
+        <div class="search-input-wrap">
+          <span class="search-icon">🔎</span>
+          <input type="text" id="productSearchInput" placeholder="라인, 쉐이드, DPCI, UPC 검색...">
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="filter-pills" style="margin-bottom: 14px;">
+        <button class="pill-btn active" data-line="ALL">전체 라인 (45)</button>
+        <button class="pill-btn" data-line="NUDE BLUR TINT">누드 블러 틴트 (8)</button>
+        <button class="pill-btn" data-line="FRUITY GLASS TINT">FRUITY GLASS TINT (10)</button>
+        <button class="pill-btn" data-line="FRUITY WATER TINT">후르츠 워터 틴트 (4)</button>
+        <button class="pill-btn" data-line="JUICY JAM BLUR TINT">쥬시 잼 블러 틴트 (8)</button>
+        <button class="pill-btn" data-line="TINTIN DORY COTTON BLUSHER">코튼 블러셔 (5)</button>
+        <button class="pill-btn" data-line="ALL IN ONE LIP CONTOUR LINER">립 컨투어 라이너 (5)</button>
+        <button class="pill-btn" data-line="MILK GLOW HIGHLIGHTER">밀크 글로우 하이라이터 (5)</button>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th class="text-center">No</th>
+              <th>DPCI</th>
+              <th>라인명</th>
+              <th>쉐이드 (Shade)</th>
+              <th class="text-right">판매가</th>
+              <th class="text-right sortable" data-col="cumTotal">누적수량 ⬍</th>
+              <th class="text-right sortable" data-col="revenueTotal">누적매출 ⬍</th>
+              <th class="text-right">매장누적</th>
+              <th class="text-right">온라인누적</th>
+              <th class="text-right">Oct Wk2 (매장)</th>
+              <th class="text-right">Oct Wk3 (매장)</th>
+              <th class="text-right">Oct Wk4 (매장)</th>
+              <th class="text-right">Nov Wk1 (매장)</th>
+              <th class="text-right">Nov Wk2 (매장)</th>
+              <th class="text-right sortable" data-col="novWk3">Nov Wk3 (매장) ⬍</th>
+              <th class="text-right">Nov Wk2 (온라인)</th>
+              <th class="text-right">Nov Wk3 (온라인)</th>
+              <th class="text-right sortable" data-col="wowGrowth">전주대비(WoW) ⬍</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <p>TARGET COLORGRAM RETAIL & ONLINE SALES ANALYTICS DASHBOARD • GENERATED FOR CJ OLIVEYOUNG GLOBAL BUSINESS TEAM</p>
+      <p style="margin-top: 4px;">기준 데이터: Oct Wk2(10/11~10/17) ~ Nov Wk3(11/15~11/21) 실적 집계 기준</p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="target_data.js"></script>
+  <script src="target_app.js"></script>
+</body>
+</html>
+
+
+
